@@ -1967,8 +1967,17 @@ const DEALS = DATA.deals.brands;
 const DEAL_AREA = '공주시';
 const ALL = PLACES.concat(KIDS, PARKS);
 const MONTHS = DATA.meta.months;
-const MONTH_LABEL = { '2026-12':'12월', '2027-01':'1월', '2027-02':'2월' };
-const MONTH_FULL  = { '2026-12':'2026년 12월', '2027-01':'2027년 1월', '2027-02':'2027년 2월' };
+/* 월 라벨은 meta.months·행사 months 에서 동적으로 만든다(2027-03 등 새 달이 와도 undefined 방지) */
+const MONTH_LABEL = {}, MONTH_FULL = {};
+(function(){
+  const set = new Set(MONTHS || []);
+  EVENTS.forEach(e => (e.months || []).forEach(m => set.add(m)));
+  set.forEach(m => {
+    const p = String(m).split('-');
+    const mm = parseInt(p[1], 10);
+    if (p[0] && mm) { MONTH_LABEL[m] = mm + '월'; MONTH_FULL[m] = p[0] + '년 ' + mm + '월'; }
+  });
+})();
 
 /* 🎁 내주변할인 업종 색 */
 const DEAL_CAT = {
